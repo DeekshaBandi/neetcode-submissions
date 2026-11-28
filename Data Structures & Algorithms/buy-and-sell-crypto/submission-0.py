@@ -1,11 +1,20 @@
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
-        maxprofit = 0
-        for i in range(len(prices)):
-            for j in range(i + 1, len(prices)):
-                profit = prices[j] - prices[i]
-                maxprofit = max(maxprofit, profit)
-        return maxprofit
+        best = 0
+        #cheapest price so far
+        low = float('inf')
+
+        #go thouhg each days price in order. 
+        # if u find a cheaprer day buy it and remeber it
+        # if not see potentially what itd make today. and if that is thebiggest price you would keep it - max value --> return that best value
+
+        for price in prices:
+            if price < low:
+                low = price
+
+            else:
+                best = max(best, price - low)
+        
+        return best
 
 
-                
